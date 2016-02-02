@@ -5,8 +5,14 @@ BISCUIT is a utility to help analyze bisulfite-conversion based DNA methylation 
 ## Download and Install
 
 The latest release is available [here](https://github.com/zwdzwd/biscuit/releases/latest)
-```
+```bash
 # unzip download
 make
 ```
 The binaries will be created at `bin/`.
+
+## [[Align bisulfite-converted reads to genome]]
+
+## [[Measure cytosine retention]]
+
+
