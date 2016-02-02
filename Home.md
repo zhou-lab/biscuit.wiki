@@ -1,0 +1,12 @@
+# BISCUIT User Guide
+
+BISCUIT is a utility to help analyze bisulfite-conversion based DNA methylation data.
+
+## Download and Install
+
+The latest release is available [here](https://github.com/zwdzwd/biscuit/releases/latest)
+```
+# unzip download
+make
+```
+The binaries will be created at `bin/`.
