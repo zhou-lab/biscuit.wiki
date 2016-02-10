@@ -15,4 +15,6 @@ The binaries will be created at `bin/`.
 
 ## [[Measure cytosine retention]]
 
+## [[Convert to epiread format]]
+
 
