@@ -10,7 +10,7 @@ chr19   NS500653:8:HF5FGBGXX:4:22611:9688:19912 2       +       3078946 C       
 chr19   NS500653:8:HF5FGBGXX:4:22602:25913:14920        2       +       3078946 CC      3078982 A
 ```
 
-To produce an epiread format, one needs a bam file, a fasta file for the reference and optionally a bed file for SNPs. 
+To produce an epiread format, one needs to run the `epiread` subcommand with a bam file, a fasta file for the reference and optionally a bed file for SNPs. 
 ```bash
 biscuit epiread -r genome.fa -i alignment.bam [-B snps.bed]
 ```
