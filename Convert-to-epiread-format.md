@@ -10,10 +10,11 @@ chr19   NS500653:8:HF5FGBGXX:4:22611:9688:19912 2       +       3078946 C       
 chr19   NS500653:8:HF5FGBGXX:4:22602:25913:14920        2       +       3078946 CC      3078982 A
 ```
 
-To produce an epiread format, one needs a bam file, a fasta file for the reference and optionally a bed file for SNPs. If no SNP file is supplied, the output does not include extra columns for SNP.
+To produce an epiread format, one needs a bam file, a fasta file for the reference and optionally a bed file for SNPs. 
 ```bash
 biscuit epiread -r genome.fa -i alignment.bam [-B snps.bed]
 ```
+The SNP bed file can be obtained through `biscuit vcf2bed -t snp pileup.vcf.gz`. If no SNP file is supplied, the output does not include extra columns for SNP. 
 `cut -f 1,5,6` gets the original epiread format.
 
 The read name and read position in pair information can be used to collate mate reads in a read pair. The default behavior of epiread subcommand focus only on the primary mapping. The following awk gives a nice and compact file for paired-end epiread format:
