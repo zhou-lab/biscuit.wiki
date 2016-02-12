@@ -1,3 +1,5 @@
+## Generating epireads
+
 Epiread format is a compact way of storing CpG retention pattern as well as SNP information on the same read. It is useful for estimating epiallele fraction and clonal structure/cell population (Li et al. Genome Biology 2014, Zheng et al. Genome Biology 2014). BISCUIT extends the original epiread format proposed by the methpipe team by allowing SNP information displayed. The columns indicate: **1)** chromosome name; **2)** read name; **3)** read position in paired-end sequencing; **4)** bisulfite strand (bisulfite Watson or Crick); **5)** position of the cytosine in the first CpG (0-based); **6)** retention pattern ("C" for retention and "T" for conversion) for all CpGs covered; **7)** position of the first SNP if SNP location file is provided; **8)** base call of all SNPs covered.
 ```
 chr19   NS500653:8:HF5FGBGXX:3:12402:11299:9856 1       +       3040315 CCCCTCCC        .       .
@@ -15,7 +17,9 @@ biscuit epiread -r genome.fa -i alignment.bam [-B snps.bed]
 The SNP bed file can be obtained through `biscuit vcf2bed -t snp pileup.vcf.gz`. If no SNP file is supplied, the output does not include extra columns for SNP. 
 `cut -f 1,5,6` gets the original epiread format.
 
-The read name and read position in pair information can be used to collate mate reads in a read pair. The default behavior of epiread subcommand focus only on the primary mapping. The following awk gives a nice and compact file for paired-end epiread format:
+## Paired-end epireads
+
+DNA methylation information from both mate reads are physically "phased" molecular events that can be traced back to the same DNA molecule. The read name and read position in the single-end epiread output can be used to collate mate reads in a read pair. The default behavior of epiread subcommand focuses only on the primary mapping. The following awk gives a nice and compact file for paired-end epiread format:
 ```bash
 sort -k2,2 -k3,3n singleend_epiread | 
   awk 'BEGIN{qname="";rec=""}
