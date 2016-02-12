@@ -22,15 +22,19 @@ pileup -r hg19.fa -i NIC1254A46.bam -q 1 -g chr20:47419734-47419734
 ```
 outputs
 ```
-chr20   47419734  .   C  .   19   PASS    NS=1;CX=CG;N5=CACGG  DP:GT:GP:GQ:SP:CV:BT  12:0/0:1,6,19:19:C7:2:0.00
+chr20   47419734  .   C  .   19   PASS    NS=1;CX=CG;N5=CACGG  
+  DP:GT:GP:GQ:SP:CV:BT  12:0/0:1,6,19:19:C7:2:0.00
 ```
 DP is the total read coverage and CV is the cytosine strand coverage. BT shows beta value (equal to 0.0 in this case). GT, GP and GQ indicate genotype, genotyping likelihood (for 3 genotypes) and genotype quality (for the called genotype). SP shows the allelic support, in this case, all 7 reads after filtering shows C at this particular base. The INFO tag shows the CpG context as well as 5 base sequence environment.
 
 To see how the 12 reads decompose, and why one only gets 0 retention and 2 conversion, one can use `-v 1` to get some extra diagnostic information
 ```
-DIAGNOSE;RN=0;CN=2;Bs0=CCCTT;Sta0=66677;Bq0=;7);<;Str0=++---;Pos0=74,68,51,44,23;Rret0=21,19,21,22,18;Bs1=CCCCCCC;Sta1=8888888;Bq1=;;):<<2;Str1=+++----;Pos1=69,63,63,62,59,20,1;Rret1=19,19,15,17,19,26,25
+DIAGNOSE;
+RN=0;CN=2;
+Bs0=CCCTT; Sta0=66677; Bq0=;7);<; Str0=++---; Pos0=74,68,51,44,23; Rret0=21,19,21,22,18;
+Bs1=CCCCCCC; Sta1=8888888; Bq1=;;):<<2; Str1=+++----; Pos1=69,63,63,62,59,20,1; Rret1=19,19,15,17,19,26,25
 ```
-The tags are self-explanatory and explained in the VCF header when the verbose tag is given. In brief, the above shows that 2 high quality reads show conversion (CN=2) while no reads show retention (RN=0). 5 reads are of bisulfite Watson (BSW, or T-rich strand, `ZS:+?` from bsmap, `YD:f` from Bismark) strand and 7 reads are on bisulfite Crick (BSC, or A-rich strand, `ZS:-?`, `YD:r`) strand. Base identities for the BSW reads shows CCCTT (Bs0) and BSC reads shows CCCCCCC (Bs1). Bq0 and Bq1 shows the Phred-scaled base qualities of the bases from these covering reads. Str0 and Str1 shows whether the reads are on forward or reverse strand. Pos0 and Pos1 shows position of the base on the read. Rret shows the number of retention on each read. Sta0 and Sta1 shows the retention-mutation status code internally determined (see below). 
+The tags are self-explanatory and explained in the VCF header when the verbose tag is given. In brief, the above shows that 2 high quality reads show conversion (CN=2) while no reads show retention (RN=0). 5 reads are of bisulfite Watson (BSW, or T-rich strand, `ZS:+?` from bsmap, `YD:f` from BWA-meth) strand and 7 reads are on bisulfite Crick (BSC, or A-rich strand, `ZS:-?` from bsmap, `YD:r` from BWA-meth) strand. Base identities for the BSW reads shows CCCTT (Bs0) and BSC reads shows CCCCCCC (Bs1). Bq0 and Bq1 shows the Phred-scaled base qualities of the bases from these covering reads. Str0 and Str1 shows whether the reads are on forward or reverse strand. Pos0 and Pos1 shows position of the base on the read. Rret shows the number of retention on each read. Sta0 and Sta1 shows the retention-mutation status code internally determined (see below). 
  
 Out of the 5 BSW that can inform methylation, 2 reads showing retention is of low base quality and the other is the second last base in the read (a tunable filtering option). On the contrary, 2 other reads suggesting conversion are both high qualities. Hence the output of retention and conversion count can be understood. This example shows how pileup operates on a low coverage, low quality region. One could filter based on the sum of retention and conversion to constrain the beta value computation. Note that the verbose mode `-v 1` also prints positions with no SNP or cytosine methylation. This allows for differentiation of "no mutation" from "no coverage".
 
@@ -46,7 +50,7 @@ Out of the 5 BSW that can inform methylation, 2 reads showing retention is of lo
 7: conversion;
 8: reference base;
 
-`pileup` calls ambiguous alternative allele
+## Ambiguous alternative allele
 ```Shell
 pileup -r hg19.fa -i NIC1254A46.bam -q 1 -g chr20:29570686-29570686 -v
 ```
