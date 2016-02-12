@@ -6,6 +6,8 @@ BISCUIT tries to minimize false positive methylation call and can be stringent i
 
 - fast, multi-way pileup of multiple samples with VCF output
 - computing beta values
+- compute genotype, genotype likelihood and genotype quality
+- compute somatic score and somatic status when tumor and matched normal samples are provided (-T option)
 - de novo infer bisulfite parent strand or from bsmap (ZS) or BWA-meth style tags (YD)
 - call ambiguous alternative allele
 - distinguish ambiguous alternative allele and multiple alternative allele
@@ -49,6 +51,13 @@ Out of the 5 BSW that can inform methylation, 2 reads showing retention is of lo
 6: retention;
 7: conversion;
 8: reference base;
+
+## Pileup multiple samples
+
+BISCUIT put mutation calling and DNA methylation measurement from multiple samples next to each other when more than one bam is provided as input.
+```
+biscuit pileup -i bam/tumor.bam bam/normal.bam -r ~/references/mm10/mm10.fa -g chr19:1-3100000 -T
+```
 
 ## Ambiguous alternative allele
 
