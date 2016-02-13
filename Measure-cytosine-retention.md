@@ -84,7 +84,7 @@ chr19 3078956 .  T  A  4   PASS  NS=2;SS=5;SC=0
   DP:GT:GP:GQ:SP  9:0/0:4,5,33:4:T7,A1  8:0/0:1,7,39:24:T8,A0
 ...
 ```
-outputs somatic states (SS) and somatic score (SC). SS=0,1,2,3,4,5 representing wildtype, germline, somatic, LOH, post-transcriptional modification and unknown respectively;
+outputs somatic states (SS) and somatic score (SC). SS=0,1,2,3,4,5 representing wildtype, germline, somatic, LOH, post-transcriptional modification and unknown respectively; `-x` controls the estimated contamination rate. A higher contamination rate gives more conservative somatic calls (fewer SS=2 calls);
 
 ## Ambiguous alternative allele
 
