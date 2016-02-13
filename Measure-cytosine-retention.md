@@ -56,7 +56,32 @@ Out of the 5 BSW that can inform methylation, 2 reads showing retention is of lo
 
 BISCUIT put mutation calling and DNA methylation measurement from multiple samples next to each other when more than one bam is provided as input.
 ```
+biscuit pileup -i bam/tumor.bam bam/normal.bam -r ~/references/mm10/mm10.fa -g chr19:1-3100000
+```
+output
+```
+...
+##FORMAT=<ID=SC,Number=1,Type=Float,Description="Somatic score">
+##FORMAT=<ID=AF,Number=1,Type=Float,Description="Variant allele fraction">
+#CHROM  POS  ID  REF   ALT  QUAL    FILTER  INFO    FORMAT  tumor   normal
+chr19 3078956 .  T  A  4   PASS  NS=2  DP:GT:GP:GQ:SP  9:0/0:4,5,33:4:T7,A1  8:0/0:1,7,39:24:T8,A0
+chr19 3078957 .  C  .  21  PASS  NS=2;CX=CHH;N5=TTCTT DP:GT:GP:GQ:SP:CV:BT  8:0/0:1,6,35:21:C7:5:0.00       9:0/0:1,7,39:24:C8:4:0.00
+chr19 3078960 .  C  .  21  PASS  NS=2;CX=CHG;N5=TTCAG DP:GT:GP:GQ:SP:CV:BT  8:0/0:1,6,35:21:C7:5:0.00       10:0/0:1,7,44:27:C9:5:0.00
+...
+```
+
+## Call somatic mutations
+
+If one supply 2 bams to BISCUIT and an option `-T`, BISCUIT would treat the first bam as tumor and the second bam as normal and call somatic mutations.
+
+```
 biscuit pileup -i bam/tumor.bam bam/normal.bam -r ~/references/mm10/mm10.fa -g chr19:1-3100000 -T
+```
+output
+```
+...
+chr19 3078956 .  T  A  4   PASS  NS=2;SS=5;SC=0  DP:GT:GP:GQ:SP  9:0/0:4,5,33:4:T7,A1  8:0/0:1,7,39:24:T8,A0
+...
 ```
 
 ## Ambiguous alternative allele
