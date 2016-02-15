@@ -93,28 +93,52 @@ pileup -r hg19.fa -i NIC1254A46.bam -q 1 -g chr20:29570686-29570686 -v
 ```
 outputs
 ```
-chr20   29570685        29570686        G       G>G:9,Y:4       TCG     15      4       0
-    GGTGTTTGGG      8848444888      68<<=<<<<:      --++++-++-      75,70,55,53,46,41,41,35,22,19   16,18,21,21,21,23,19,23,21,21
-    GGGGG   66666   :*;<<     ++--+   62,58,55,34,30  27,24,24,22,23
+chr20  29570686  .  G  Y  46  PASS  NS=1;CX=CG;N5=ATCGG
+  DP:GT:GP:GQ:SP:CV:BT  15:0/1:14,4,37:46:G9,Y4:4:1.00
+  DIAGNOSE;RN=4;CN=0;
+  Bs0=GGTGTTTGGG;Sta0=8848444888;
+  Bq0=68<<=<<<<:;Str0=--++++-++-;Pos0=75,70,55,53,46,41,41,35,22,19;
+  Rret0=16,18,21,21,21,23,19,23,21,21;
+  Bs1=GGGGG;Sta1=66666;
+  Bq1=:*;<<;Str1=++--+;Pos1=62,58,55,34,30;Rret1=27,24,24,22,23
 ```
-The outputs show alternative allele Y (IUPAC code for C or T, supported by 4 reads) when BSC does not suggest alternative allele and there is equal chance of T and C (assuming no prior information of methylation and conversion ratio).
+The outputs show alternative allele Y (IUPAC code for `C or T`, supported by 4 reads) when BSC does not suggest alternative allele and there is equal chance of T and C (assuming no prior information of methylation and conversion ratio).
 
-`pileup` differentiates methylation-callable and methylation-uncallable (when there is C>T or G>A mutation)
+`pileup` differentiates methylation-callable and uncallable (when there is C>T or G>A mutation to confuse methylation calling)
 ```
-chr20   26138807        26138808        G       G>G:35,Y:6      TCG     45      13      5
-    GGGGGGGGGGGTTGGGGTTTTGGGTG      88888888888448888444488848      :<8<<8<<<<<<:889:9<9988888      --+++++--++----++--+++-+++      61,56,53,51,40,38,37,37,27,20,20,20,19,18,14,11,10,10,10,6,6,3,3,2,1,1    4,6,6,6,8,8,8,8,8,10,10,9,9,10,10,11,11,10,10,10,10,12,12,12,11,20
-    AAAGGGGGGGGGGAGGAAG     7776666666666766776     ;;;:;;;;<<<<<<78;99     +++--+---++---++---     75,70,69,67,64,63,62,61,48,45,39,27,19,13,12,6,5,4,3      9,10,10,11,12,12,13,13,13,13,13,17,15,11,16,17,15,15,18
+chr20  26138808  .  G  Y  8  PASS  NS=1;CX=CG;N5=TTCGA
+  DP:GT:GP:GQ:SP:CV:BT  44:0/1:15,14,143:8:G34,Y6:17:0.76
+  DIAGNOSE;RN=13;CN=4;
+  Bs0=GGGGGGGGGGGTTGGGGTTTTGGGTG;Sta0=88888888888448888444488848;
+  Bq0=:<8<<8<<<<<<:889:9<9988888;Str0=--+++++--++----++--+++-+++;
+  Pos0=61,56,53,51,40,38,37,37,27,20,20,20,19,18,14,11,10,10,10,6,6,3,3,2,1,1
+  Rret0=4,6,6,6,8,8,8,8,8,10,10,9,9,10,10,11,11,10,10,10,10,12,12,12,11,20;
+  Bs1=AAAGGGGGGGGGGGGAAG;Sta1=777666666666666776;
+  Bq1=;;;:;;;;<<<<<78;99;Str1=+++--+---++--++---;
+  Pos1=75,70,69,67,64,63,62,61,48,45,39,27,19,12,6,5,4,3;
+  Rret1=9,10,10,11,12,12,13,13,13,13,13,17,15,16,17,15,15,18
 ```
 and
 ```
-chr20   25847707        25847708        G       G>G:14,Y:3      CCG     19      5       0
-    GGGGGTTGGGGGGT  88888448888884  79;;:;<.<<9<8<  +++-+-+----+-+  74,70,65,59,55,54,51,50,47,40,40,36,25,14       20,20,23,19,22,19,19,13,19,21,18,22,22,12
-    GGGGG   66666   9:<<:   --+-+   69,49,46,37,13  18,16,17,17,19
+chr20  25847708  .  G  Y  20  PASS  NS=1;CX=CG;N5=TCCGT
+  DP:GT:GP:GQ:SP:CV:BT  16:0/0:4,8,60:20:G13,Y1:5:1.00
+  DIAGNOSE;RN=5;CN=0;
+  Bs0=GGGGGGGGGGT;Sta0=88888888884;Bq0=79;;:.<9<8<;Str0=+++-+---+-+;
+  Pos0=74,70,65,59,55,50,40,40,36,25,14;Rret0=20,20,23,19,22,13,21,18,22,22,12;
+  Bs1=GGGGG;Sta1=66666;Bq1=9:<<:;Str1=--+-+;
+  Pos1=69,49,46,37,13;Rret1=18,16,17,17,19
 ```
 are methylation-callable. But
 ```
-chr20   29425716        29425717        G       G>G:17,A:2      .       31      .       .
-    GGTTGGGGGGGGGGGGGGAAGGG 88448888888888888800888 8<8*;::=;8<<<<<<8*;;:;/ -+--+-+--+-----+--+++-- 97,76,73,72,66,65,62,60,59,58,50,47,44,39,37,24,22,17,15,14,8,4,4 16,17,13,6,15,15,16,22,17,17,16,15,16,17,17,20,19,19,17,18,19,18,14
-    GAGGAAGG        67667766        998;<;9;        --++-++-        95,72,61,56,31,27,9,9   13,12,11,8,9,10,9,9
+chr20  29425717  .  G  A  37  PASS  NS=1
+  DP:GT:GP:GQ:SP  30:0/0:5,14,111:37:G25,A2
+  DIAGNOSE;RN=5;CN=3;
+  Bs0=GGTGGGGGGGGGGGGGGAAGGG;Sta0=8848888888888888800888;
+  Bq0=8<8;::=;8<<<<<<8*;;:;/;Str0=-+-+-+--+-----+--+++--;
+  Pos0=97,76,73,66,65,62,60,59,58,50,47,44,39,37,24,22,17,15,14,8,4,4;
+  Rret0=16,17,13,15,15,16,22,17,17,16,15,16,17,17,20,19,19,17,18,19,18,14;
+  Bs1=GAGGAAGG;Sta1=67667766;
+  Bq1=998;<;9;;Str1=--++-++-;
+  Pos1=95,72,61,56,31,27,9,9;Rret1=13,12,11,8,9,10,9,9
 ```
-is NOT methylation-callable. A "." is placed in the retention and convertion fields.
+is NOT methylation-callable. There is no BT field in FORMAT.
