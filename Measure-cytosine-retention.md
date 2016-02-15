@@ -20,7 +20,7 @@ BISCUIT tries to minimize false positive methylation call and can be stringent i
 
 To collect methylation and SNP from chr20:1256423-1257433
 ```Shell
-pileup -r hg19.fa -i NIC1254A46.bam -q 1 -g chr20:47419734-47419734
+biscuit pileup -r hg19.fa -i NIC1254A46.bam -q 1 -g chr20:47419734-47419734
 ```
 outputs
 ```
