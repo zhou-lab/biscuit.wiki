@@ -1,4 +1,4 @@
 - [BISCUIT User Guide](Home)
-- [[Align bisulfite-converted reads to genome]]
+- [[Align bisulfite-converted reads]]
 - [[Measure cytosine retention and SNP]]
 - [[Convert to epiread format]]
