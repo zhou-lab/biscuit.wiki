@@ -21,11 +21,8 @@ biscuit vcf2bed -t gch -c HCT116.vcf.gz | biscuit-develop ndr -b - -o OUT
 outputs regions spanned by consecutive depletion regions.
 ```
 ...
-chr18   510166  510221
-chr18   510383  510491
-chr18   510611  510804
-chr18   510898  511699
-chr18   511699  511861
-chr18   511889  513284
+chr18   11515   11516
+chr18   11524   11687
+chr18   11902   11945
 ...
 ```
