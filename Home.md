@@ -13,7 +13,7 @@ The binaries will be created at `bin/`.
 
 ## [[Align bisulfite-converted reads to genome]]
 
-## [[Measure cytosine retention]]
+## [[Measure cytosine retention and SNP]]
 
 ## [[Convert to epiread format]]
 
