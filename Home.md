@@ -11,7 +11,7 @@ make
 ```
 The binaries will be created at `bin/`.
 
-## [[Align bisulfite-converted reads to genome]]
+## [[Align bisulfite-converted reads]]
 
 ## [[Measure cytosine retention and SNP]]
 
