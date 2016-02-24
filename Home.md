@@ -1,6 +1,6 @@
 # BISCUIT User Guide
 
-BISCUIT is a utility to help analyze bisulfite-conversion based DNA methylation data.
+BISCUIT is a utility to help analyze sodium bisulfite conversion-based DNA methylation data.
 
 ## Download and Install
 
