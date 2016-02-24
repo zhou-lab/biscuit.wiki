@@ -15,10 +15,8 @@ The binaries will be created at `bin/`.
 
 ## [[Measure cytosine retention and SNP]]
 
-## [[Convert to epiread format]]
-
 ## [[Duplicate-marking on bisulfite-converted reads]]
 
 ## [[Detect nucleosome depleted region]]
 
-
+## [[Convert to epiread format]]
