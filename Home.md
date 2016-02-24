@@ -17,4 +17,8 @@ The binaries will be created at `bin/`.
 
 ## [[Convert to epiread format]]
 
+## [[Duplicate-marking on bisulfite reads]]
+
+## [[Delete nucleosome depleted region]]
+
 
