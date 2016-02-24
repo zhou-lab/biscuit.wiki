@@ -19,6 +19,6 @@ The binaries will be created at `bin/`.
 
 ## [[Duplicate-marking on bisulfite reads]]
 
-## [[Delete nucleosome depleted region]]
+## [[Detect nucleosome depleted region]]
 
 
