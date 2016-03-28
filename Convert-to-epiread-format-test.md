@@ -16,7 +16,7 @@ $$+ biscuit epiread -n 3 -r mm10.fa -i mouseSmadh3.bam -B snp.bed -q 20 | gzip -
 $$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{print rec"\t"$5"\t"$6"\t"$7"\t"$8;qname=""}qname!=$2{qname=$2;rec=$1"\t"$4"\t"$5"\t"$6"\t"$7"\t"$8;pair=$3}' | sort -k1,1 -k3,3n | gzip -c >epiread_paired.gz
 ```
 <!-- 
-##compare test/Smadh3_chr19_chrM/out_epiread/epiread_paired.gz vs test/Smadh3_chr19_chrM/golden_epiread/epiread_paired.gz
+##compare test/Smadh3_chr19_chrM/out_epiread/epiread.gz vs test/Smadh3_chr19_chrM/golden_epiread/epiread.gz
 ##compare test/Smadh3_chr19_chrM/out_epiread/epiread_paired.gz vs test/Smadh3_chr19_chrM/golden_epiread/epiread_paired.gz
 ##compare test/Smadh3_chr19_chrM/out_epiread/Smadh3_chr19_chrM.snp.bed vs test/Smadh3_chr19_chrM/golden_epiread/Smadh3_chr19_chrM.snp.bed
 -->
