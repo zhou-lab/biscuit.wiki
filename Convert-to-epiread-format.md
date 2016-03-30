@@ -49,10 +49,10 @@ $$$ mkdir -p test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread
 @@ epiread_paired.gz : test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread_paired.gz
 -->
 ```bash
-d$$+ biscuit vcf2bed -t snp HCT116.vcf.gz >snp.bed
-d$$+ biscuit epiread -n 3 -N -r hg19.fa -i HCT116.bam -B snp.bed -N -q 20 | gzip -c >epiread.gz
+$$+ biscuit vcf2bed -t snp HCT116.vcf.gz >snp.bed
+$$+ biscuit epiread -n 3 -N -r hg19.fa -i HCT116.bam -B snp.bed -N -q 20 | gzip -c >epiread.gz
 # collating paired epireads
-d$$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{print rec"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;qname=""}qname!=$2{qname=$2;rec=$1"\t"$4"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;pair=$3}' | sort -k1,1 -k3,3n | gzip -c >epiread_paired.gz
+$$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{print rec"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;qname=""}qname!=$2{qname=$2;rec=$1"\t"$4"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;pair=$3}' | sort -k1,1 -k3,3n | gzip -c >epiread_paired.gz
 ```
 <!--
 ##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/snp.bed vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/snp.bed
@@ -60,7 +60,7 @@ d$$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{
 ##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread_paired.gz vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/epiread_paired.gz
 $+ epiread_paired.gz
 -->
-the output reads
+the output reads like,
 ```text
 chr18  +  10689  CCC  10663  TTCT  10696  T  10689  CCC  10663  TTCT  10696  T
 chr18  +  10689  CCC  10694  TT  10696  T  10689  CCC  10694  TT  10696  T
@@ -70,3 +70,4 @@ chr18  +  10703  CCCCCC  10694  CCCCCTCTTTT  10696  T  10753  CCCCC  10743  CTCT
 chr18  -  11134  CCCC  11131  CTTT  .  .  11134  CCCC  11131  CTTT  .  .
 chr18  -  11344  CC  11339  CCTTT  .  .  11344  CC  11339  CCTT  .  .
 ```
+The columns are: **1)** chromosome; **2)** bisulfite strand; **3)** location of the cytosine in the first CpG covered (0-based) in read 1; **4)** retention pattern of all the CpG covered in read 1; **5)** location of the cytosine in the first GpCpH covered (0-based) in read 1; **6)** retention pattern of all the GpCpH covered in read 1; **7)** location of the first SNP covered in read 1; **8)** base call of all the SNPs covered in read 1; **9)** location of the cytosine in the first CpG covered (0-based) in read 2; **10)** retention pattern of all the CpG covered in read 2; **11)** location of the cytosine in the first GpCpH covered (0-based) in read 2; **12)** retention pattern of all the GpCpH covered in read 2; **13)** location of the first SNP covered in read 2; **14)** base call of all the SNPs covered in read 2; To be exact, BISCUIT only counts HpCpG for CpG. But BISCUIT records the location of C regardless whether it is the G or the C that is measured. In other words, if there is a TGCGA and a read was bisulfite-treated on the Crick strand, BISCUIT only records the 4th G but not the 3rd C but still use the position of the C as the position of the CpG. This is to be consistent with standard BS-seq.
