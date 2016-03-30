@@ -60,7 +60,7 @@ $$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{p
 ##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread_paired.gz vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/epiread_paired.gz
 $+ epiread_paired.gz
 -->
-the output reads like,
+the paired output looks like,
 ```text
 chr18  +  10689  CCC  10663  TTCT  10696  T  10689  CCC  10663  TTCT  10696  T
 chr18  +  10689  CCC  10694  TT  10696  T  10689  CCC  10694  TT  10696  T
