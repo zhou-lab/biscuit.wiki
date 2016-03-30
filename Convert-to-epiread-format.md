@@ -10,18 +10,18 @@ chr19   NS500653:8:HF5FGBGXX:4:22611:9688:19912 2       +       3078946 C       
 chr19   NS500653:8:HF5FGBGXX:4:22602:25913:14920        2       +       3078946 CC      3078982 A
 ```
 
-To produce an epiread format, one needs to run the `epiread` subcommand with a bam file, a fasta file for the reference and optionally a bed file for SNPs. 
+To produce an epiread format, one needs to run the `epiread` subcommand with a bam file, a fasta file for the reference and optionally a bed file for SNPs.
 ```bash
 biscuit epiread -r genome.fa -i alignment.bam [-B snps.bed]
 ```
-The SNP bed file can be obtained through `biscuit vcf2bed -t snp pileup.vcf.gz`. If no SNP file is supplied, the output does not include extra columns for SNP. 
+The SNP bed file can be obtained through `biscuit vcf2bed -t snp pileup.vcf.gz`. If no SNP file is supplied, the output does not include extra columns for SNP.
 `cut -f 1,5,6` gets the original epiread format.
 
 ## Paired-end epireads
 
 DNA methylation information from both mate reads are physically "phased" molecular events that can be traced back to the same DNA molecule. The read name and read position in the single-end epiread output can be used to collate mate reads in a read pair. The default behavior of epiread subcommand focuses only on the primary mapping. The following awk gives a nice and compact file for paired-end epiread format:
 ```bash
-sort -k2,2 -k3,3n singleend_epiread | 
+sort -k2,2 -k3,3n singleend_epiread |
   awk 'BEGIN{qname="";rec=""}
        qname==$2{print rec"\t"$5"\t"$6"\t"$7"\t"$8;qname=""}
        qname!=$2{qname=$2;rec=$1"\t"$4"\t"$5"\t"$6"\t"$7"\t"$8;pair=$3}'
@@ -38,7 +38,7 @@ chr19   +       3083638 TTTTTTTTTTTT    .       .       3083705 TTTTTTTTTTT     
 ## NOMe-seq epireads
 
 The `-N` option allows listing GCH and HCG retention states in NOMe-seq data be listed side by side. E.g.,
-<!-- 
+<!--
 $$$ mkdir -p test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread
 @@ biscuit : biscuit-develop
 @@ HCT116.vcf.gz : test/NOMeSeq_HCT116_chr18_chr19_chrM/raw_pileup/HCT116_chr18_chr19_chrM.vcf.gz
@@ -49,13 +49,24 @@ $$$ mkdir -p test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread
 @@ epiread_paired.gz : test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread_paired.gz
 -->
 ```bash
-$$+ biscuit vcf2bed -t snp HCT116.vcf.gz >snp.bed
-$$+ biscuit epiread -n 3 -N -r hg19.fa -i HCT116.bam -B snp.bed -N -q 20 | gzip -c >epiread.gz
+d$$+ biscuit vcf2bed -t snp HCT116.vcf.gz >snp.bed
+d$$+ biscuit epiread -n 3 -N -r hg19.fa -i HCT116.bam -B snp.bed -N -q 20 | gzip -c >epiread.gz
 # collating paired epireads
-$$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{print rec"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;qname=""}qname!=$2{qname=$2;rec=$1"\t"$4"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;pair=$3}' | sort -k1,1 -k3,3n | gzip -c >epiread_paired.gz
+d$$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{print rec"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;qname=""}qname!=$2{qname=$2;rec=$1"\t"$4"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;pair=$3}' | sort -k1,1 -k3,3n | gzip -c >epiread_paired.gz
 ```
-<!-- 
+<!--
 ##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/snp.bed vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/snp.bed
 ##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread.gz vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/epiread.gz
 ##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread_paired.gz vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/epiread_paired.gz
+$+ epiread_paired.gz
 -->
+the output reads
+```text
+chr18  +  10689  CCC  10663  TTCT  10696  T  10689  CCC  10663  TTCT  10696  T
+chr18  +  10689  CCC  10694  TT  10696  T  10689  CCC  10694  TT  10696  T
+chr18  -  10689  CCC  10699  TTT  10696  T  10689  CCC  10699  TTTT  10696  T
+chr18  +  10703  CCCCCC  10694  CCCCCTCTTTT  10696  T  10753  CCCCC  10743  CTCTTTTT
+    .  .
+chr18  -  11134  CCCC  11131  CTTT  .  .  11134  CCCC  11131  CTTT  .  .
+chr18  -  11344  CC  11339  CCTTT  .  .  11344  CC  11339  CCTT  .  .
+```
