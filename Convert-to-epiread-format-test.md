@@ -1,4 +1,5 @@
 
+
 <!-- 
 $$$ mkdir -p test/Smadh3_chr19_chrM/output_epiread
 @@ biscuit : biscuit-develop
@@ -20,3 +21,4 @@ $$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{p
 ##compare test/Smadh3_chr19_chrM/out_epiread/epiread_paired.gz vs test/Smadh3_chr19_chrM/golden_epiread/epiread_paired.gz
 ##compare test/Smadh3_chr19_chrM/out_epiread/Smadh3_chr19_chrM.snp.bed vs test/Smadh3_chr19_chrM/golden_epiread/Smadh3_chr19_chrM.snp.bed
 -->
+

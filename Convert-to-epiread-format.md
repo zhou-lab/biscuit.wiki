@@ -34,3 +34,28 @@ chr19   +       3083616 TTTTTTTTTTT     .       .       3083722 TTTTTTTTTTT     
 chr19   -       3083630 CCCCCTCCCCCCT   .       .       3083616 TCCCCCTCCCC     .       .
 chr19   +       3083638 TTTTTTTTTTTT    .       .       3083705 TTTTTTTTTTT     .       .
 ```
+
+## NOMe-seq epireads
+
+The `-N` option allows listing GCH and HCG retention states in NOMe-seq data be listed side by side. E.g.,
+<!-- 
+$$$ mkdir -p test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread
+@@ biscuit : biscuit-develop
+@@ HCT116.vcf.gz : test/NOMeSeq_HCT116_chr18_chr19_chrM/raw_pileup/HCT116_chr18_chr19_chrM.vcf.gz
+@@ hg19.fa : /home/wanding.zhou/references/hg19/hg19.fa
+@@ HCT116.bam : test/NOMeSeq_HCT116_chr18_chr19_chrM/raw_bam/HCT116_chr18_chr19_chrM.bam
+@@ snp.bed : test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/snp.bed
+@@ epiread.gz : test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread.gz
+@@ epiread_paired.gz : test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread_paired.gz
+-->
+```bash
+$$+ biscuit vcf2bed -t snp HCT116.vcf.gz >snp.bed
+$$+ biscuit epiread -n 3 -N -r hg19.fa -i HCT116.bam -B snp.bed -N -q 20 | gzip -c >epiread.gz
+# collating paired epireads
+$$+ zcat epiread.gz | sort -k2,2 -k3,3n | awk 'BEGIN{qname="";rec=""}qname==$2{print rec"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;qname=""}qname!=$2{qname=$2;rec=$1"\t"$4"\t"$5"\t"$6"\t"$7"\t"$8"\t"$9"\t"$10;pair=$3}' | sort -k1,1 -k3,3n | gzip -c >epiread_paired.gz
+```
+<!-- 
+##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/snp.bed vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/snp.bed
+##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread.gz vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/epiread.gz
+##compare test/NOMeSeq_HCT116_chr18_chr19_chrM/out_epiread/epiread_paired.gz vs test/NOMeSeq_HCT116_chr18_chr19_chrM/golden_epiread/epiread_paired.gz
+-->
