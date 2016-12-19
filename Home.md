@@ -1,22 +1,10 @@
-# BISCUIT User Guide
 
-BISCUIT is a utility to help analyze sodium bisulfite conversion-based DNA methylation data.
+# [[Align bisulfite-converted reads]]
 
-## Download and Install
+# [[Measure cytosine retention and SNP]]
 
-The latest release is available [here](https://github.com/zwdzwd/biscuit/releases/latest)
-```bash
-# unzip download
-make
-```
-The binaries will be created at `bin/`.
+# [[Duplicate-marking on bisulfite-converted reads]]
 
-## [[Align bisulfite-converted reads]]
+# [[Detect nucleosome depleted region]]
 
-## [[Measure cytosine retention and SNP]]
-
-## [[Duplicate-marking on bisulfite-converted reads]]
-
-## [[Detect nucleosome depleted region]]
-
-## [[Convert to epiread format]]
+# [[Convert to epiread format]]
