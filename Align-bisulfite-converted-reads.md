@@ -20,6 +20,10 @@ A la BWA, BISCUIT makes a distinction of a primary chromosome from an alternativ
 
 The logic of inference is the following: If the chromosome names are like chr1, chr2, ..., then chromosomes with name pattern `chrUn`, `_random`, `_hap`, `_alt` are set as ALT chromosomes.
 
+## Insert size
+
+Important here: insert size/TLEN is printed in different ways from BWA. Here the tlen is the actual insert size: reverse mate read's right-most coordinate - forward mate read's left-most coordinate.
+
 ## Tags
 
 There are specific tags that are output by BISCUIT:
