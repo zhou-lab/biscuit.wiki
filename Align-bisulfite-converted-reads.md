@@ -22,7 +22,9 @@ The logic of inference is the following: If the chromosome names are like chr1, 
 
 ## Insert size
 
-Important here: insert size/TLEN is printed in different ways from BWA. Here the tlen is the actual insert size: reverse mate read's right-most coordinate - forward mate read's left-most coordinate.
+Important here: insert size/TLEN is printed in different ways from BWA. Here the tlen is the actual insert size:
+
+reverse mate read's right-most coordinate - forward mate read's left-most coordinate.
 
 ## Tags
 
