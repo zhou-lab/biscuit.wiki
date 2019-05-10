@@ -36,3 +36,8 @@ cd ..
 ```
 
 ### Upload release-source.zip, biscuit_linux_amd64 and biscuit_darwin_amd64
+
+### Serving the Jekyll documentation
+```sh
+Bundle exec Jekyll serve
+```
