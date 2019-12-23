@@ -6,9 +6,9 @@ This file keeps notes of update procedure and local tests.
 ### Update version number (HPC)
 
 ```bash
-biscuit_date=20190519
-biscuit_version=0.3.12
-base_dir=~/tools/biscuit/development/biscuit/
+biscuit_date=20191222
+biscuit_version=0.3.13
+base_dir=~/repo/biscuit/
 biscuit_version_undersc=${biscuit_version//\./_}
 biscuit_version_long=${biscuit_version}.${biscuit_date}
 cd $base_dir
@@ -23,8 +23,8 @@ make release
 ### Make Mac binary and transfer linux
 
 ```bash
-biscuit_version=0.3.12
-base_dir=/home/wanding.zhou/tools/biscuit/development/biscuit/
+biscuit_version=0.3.13
+base_dir=~/repo/biscuit/
 biscuit_version_undersc=${biscuit_version//\./_}
 scp hpc:$base_dir/release-source.zip .
 scp hpc:$base_dir/biscuit biscuit_${biscuit_version_undersc}_linux_amd64
